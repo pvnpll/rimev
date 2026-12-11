@@ -5,7 +5,7 @@ function optionalNullableText(maxLength: number) {
 }
 
 export const createCardSchema = z.object({
-  lessonId: z.string().uuid().nullable().optional(),
+  lessonId: z.guid().nullable().optional(),
   front: z.string().trim().min(1, "Front is required").max(4000),
   back: z.string().trim().min(1, "Back is required").max(4000),
   pronunciation: optionalNullableText(500),

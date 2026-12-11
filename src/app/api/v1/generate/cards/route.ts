@@ -98,7 +98,7 @@ export async function POST(request: NextRequest) {
         let errorPayload: { code: string; message: string };
 
         if (error instanceof ZodError) {
-          const first = error.errors[0];
+          const first = error.issues[0];
           errorPayload = {
             code: "VALIDATION",
             message: first?.message ?? "Invalid generation request",

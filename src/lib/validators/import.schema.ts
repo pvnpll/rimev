@@ -26,7 +26,7 @@ export const importDeckSchema = z.object({
 });
 
 export const importDeckRequestSchema = importDeckSchema.extend({
-  targetDeckId: z.string().uuid().nullable().optional(),
+  targetDeckId: z.guid().nullable().optional(),
 });
 
 export type ImportDeckInput = z.infer<typeof importDeckSchema>;

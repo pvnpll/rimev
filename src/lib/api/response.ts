@@ -24,7 +24,7 @@ export function handleApiError(error: unknown) {
     return apiErrorResponse(error.status, error.code, error.message, error.field);
   }
   if (error instanceof ZodError) {
-    const first = error.errors[0];
+    const first = error.issues[0];
     return apiErrorResponse(
       400,
       "VALIDATION",
