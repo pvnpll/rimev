@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { useCreateDeck } from "@/features/decks/hooks/use-decks";
@@ -39,7 +39,7 @@ export function CreateDeckForm() {
     },
   });
 
-  const selectedColor = form.watch("color");
+  const selectedColor = useWatch({ control: form.control, name: "color" });
 
   async function onSubmit(values: CreateDeckInput) {
     const deck = await createDeck.mutateAsync({
