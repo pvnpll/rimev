@@ -198,10 +198,10 @@ Respond strictly in JSON matching the schema, with 'nextTopic' and 'reasoning'.`
           }
         } else {
           lastError = new Error(
-            `Validation failed: ${parseResult.error.errors.map((e) => e.message).join(", ")}`,
+            `Validation failed: ${parseResult.error.issues.map((e) => e.message).join(", ")}`,
           );
           // Adjust prompt for next retry
-          userPrompt += `\n\nNOTE: The previous generation failed schema validation (${parseResult.error.errors[0]?.message}). Please strictly return valid JSON according to the schema.`;
+          userPrompt += `\n\nNOTE: The previous generation failed schema validation (${parseResult.error.issues[0]?.message}). Please strictly return valid JSON according to the schema.`;
         }
       } catch (err) {
         if (err instanceof AIProviderError && err.code === "PROVIDER_AUTH_FAILED") {
@@ -372,7 +372,7 @@ Respond strictly in JSON matching the schema, with 'nextTopic' and 'reasoning'.`
             userPrompt += `\n\nNOTE: You just generated ${dedupResult.duplicatesRemoved} duplicate concepts that we already know. PLEASE generate ${input.batchSize - cumulativeCards.length} COMPLETELY DIFFERENT and NOVEL concepts about ${input.topic} that are NOT in the recently seen or known lists!`;
           }
         } else {
-          userPrompt += `\n\nNOTE: The previous generation failed schema validation (${parseResult.error.errors[0]?.message}). Please strictly return valid JSON according to the schema.`;
+          userPrompt += `\n\nNOTE: The previous generation failed schema validation (${parseResult.error.issues[0]?.message}). Please strictly return valid JSON according to the schema.`;
         }
       }
     };

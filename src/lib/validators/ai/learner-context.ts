@@ -9,7 +9,7 @@ export const learnerContextSchema = z.object({
   known: z.array(z.string().trim().min(1).max(200)).max(100).optional().default([]),
   struggled: z.array(z.string().trim().min(1).max(200)).max(50).optional().default([]),
   recentlySeen: z.array(z.string().trim().min(1).max(200)).max(50).optional().default([]),
-  preferences: learnerPreferencesSchema.optional().default({}),
+  preferences: learnerPreferencesSchema.prefault({}),
 });
 
 export type LearnerPreferences = z.infer<typeof learnerPreferencesSchema>;

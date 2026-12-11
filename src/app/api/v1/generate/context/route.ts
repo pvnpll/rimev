@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
     }
   } catch (error: unknown) {
     if (error instanceof ZodError) {
-      return NextResponse.json({ error: { code: "VALIDATION", message: error.errors[0]?.message } }, { status: 400 });
+      return NextResponse.json({ error: { code: "VALIDATION", message: error.issues[0]?.message } }, { status: 400 });
     }
     if (typeof error === "object" && error !== null && "code" in error && (error as { code: string }).code === "UNAUTHORIZED") {
       return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Not logged in" } }, { status: 401 });
@@ -90,7 +90,7 @@ export async function POST(request: NextRequest) {
     return jsonResponse({ subjectKey, context });
   } catch (error: unknown) {
     if (error instanceof ZodError) {
-      return NextResponse.json({ error: { code: "VALIDATION", message: error.errors[0]?.message } }, { status: 400 });
+      return NextResponse.json({ error: { code: "VALIDATION", message: error.issues[0]?.message } }, { status: 400 });
     }
     if (typeof error === "object" && error !== null && "code" in error && (error as { code: string }).code === "UNAUTHORIZED") {
       return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Not logged in" } }, { status: 401 });
@@ -115,7 +115,7 @@ export async function PUT(request: NextRequest) {
     return jsonResponse(context);
   } catch (error: unknown) {
     if (error instanceof ZodError) {
-      return NextResponse.json({ error: { code: "VALIDATION", message: error.errors[0]?.message } }, { status: 400 });
+      return NextResponse.json({ error: { code: "VALIDATION", message: error.issues[0]?.message } }, { status: 400 });
     }
     if (typeof error === "object" && error !== null && "code" in error && (error as { code: string }).code === "UNAUTHORIZED") {
       return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Not logged in" } }, { status: 401 });

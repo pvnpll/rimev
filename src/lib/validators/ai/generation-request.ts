@@ -24,7 +24,7 @@ export const generationRequestSchema = z.object({
     .optional()
     .default(10),
   provider: z.enum(["gemini", "openrouter", "groq", "ollama"]).optional(),
-  context: learnerContextSchema.optional().default({}),
+  context: learnerContextSchema.prefault({}),
 });
 
 export type GenerationLevel = z.infer<typeof generationLevelSchema>;
