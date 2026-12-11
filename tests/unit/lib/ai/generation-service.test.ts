@@ -1,7 +1,6 @@
 import {
   AIProvider,
   AIProviderError,
-  ProviderGenerateCardsRequest,
   ProviderGenerateCardsResult,
 } from "@/lib/providers/ai";
 import { AIGenerationService } from "@/lib/services/ai";
